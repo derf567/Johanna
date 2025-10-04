@@ -91,7 +91,7 @@
         <div class="flex-1 overflow-y-auto">
             <!-- Top Header -->
             @if (isset($header))
-            <header class="bg-white border-b border-gray-200 px-8 py-4">
+            <header class="bg-gradient-to-r from-green-50 to-green-100 border-b border-gray-200 px-8 py-4">
                 <div class="flex items-center justify-between">
                     {{ $header }}
                     
