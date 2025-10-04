@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PrincipalController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -11,18 +11,11 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::middleware(['auth'])->group(function () {
-    Route::get('/principal', function () {
-        return view('principal');
-    })->name('principal.dashboard');
-});
-
-Route::middleware(['auth'])->group(function () {
-    Route::get('/admin/create', function () {
-        return view('admin.create');
-    })->name('admin.create');
-});
-
+// Principal route
+Route::get('/principal', [PrincipalController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('principal.dashboard');
+    
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
